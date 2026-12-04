@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛24小时吃瓜聚集地_赛事吃瓜_赛况追踪</title>
+<meta name="description" content="每日大赛24小时吃瓜聚集地，汇总各大赛事的赛程看点、选手动态、赛况速报与社区讨论，为关注比赛与场外话题的观众提供持续更新的条目化信息。">
+<meta name="keywords" content="赛事速报,选手动态,赛程看点,赛况讨论,比赛资讯">
+<style>
+:root{
+  --bg:#0f1218;
+  --bg-soft:#161b24;
+  --panel:#1b2130;
+  --panel-2:#222a3b;
+  --line:#2c3548;
+  --text:#e8ecf4;
+  --text-2:#a9b3c6;
+  --text-3:#7b869b;
+  --brand:#ff5a3c;
+  --brand-2:#ffb020;
+  --accent:#3ddc97;
+  --link:#6fb3ff;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --ann-h:40px;
+  --head-h:62px;
+  --maxw:1320px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 12px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding-left:18px}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+
+/* ============ 吸顶公告 + 页头 ============ */
+.sticky-wrap{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+}
+.announce{
+  height:var(--ann-h);
+  display:flex;align-items:center;
+  gap:10px;
+  padding:0 18px;
+  font-size:13px;
+  color:#1a1206;
+  background:linear-gradient(90deg,var(--brand-2),#ffd27a 60%,var(--brand-2));
+  overflow:hidden;
+  white-space:nowrap;
+}
+.announce .tag{
+  flex:0 0 auto;
+  background:#1a1206;
+  color:var(--brand-2);
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:20px;
+  letter-spacing:.5px;
+}
+.announce .txt{
+  overflow:hidden;text-overflow:ellipsis;
+}
+.announce .txt b{font-weight:800}
+
+.site-head{
+  height:var(--head-h);
+  background:rgba(15,18,24,.94);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  height:100%;
+  padding:0 18px;
+  display:flex;align-items:center;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand .logo{
+  width:38px;height:38px;flex:0 0 auto;
+}
+.brand .name{
+  font-size:16px;font-weight:800;color:var(--text);
+  letter-spacing:.3px;
+  white-space:nowrap;
+}
+.brand .name span{color:var(--brand)}
+.head-nav{
+  display:flex;align-items:center;gap:4px;
+  flex:1 1 auto;overflow-x:auto;
+  scrollbar-width:none;
+}
+.head-nav::-webkit-scrollbar{display:none}
+.head-nav a{
+  color:var(--text-2);
+  font-size:14px;
+  padding:7px 12px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+.head-nav a:hover,.head-nav a.on{
+  color:var(--text);
+  background:var(--panel-2);
+  text-decoration:none;
+}
+.head-search{
+  flex:0 0 auto;
+  display:flex;align-items:center;gap:6px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:4px 6px 4px 12px;
+}
+.head-search input{
+  width:150px;
+  background:transparent;border:0;outline:none;
+  color:var(--text);font-size:13px;font-family:var(--font);
+}
+.head-search input::placeholder{color:var(--text-3)}
+.head-search button{
+  border:0;cursor:pointer;
+  background:var(--brand);color:#fff;
+  font-size:12px;font-weight:700;
+  padding:5px 12px;border-radius:16px;
+  font-family:var(--font);
+}
+.head-search button:hover{background:#ff7256}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 380px at 82% -10%, rgba(255,90,60,.18), transparent 60%),
+    radial-gradient(700px 320px at 8% 0%, rgba(61,220,151,.10), transparent 65%),
+    var(--bg-soft);
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:44px 18px 40px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:36px;align-items:center;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;
+  color:var(--brand-2);
+  border:1px solid rgba(255,176,32,.4);
+  background:rgba(255,176,32,.08);
+  padding:4px 12px;border-radius:20px;
+  margin-bottom:16px;
+  letter-spacing:.5px;
+}
+.hero h1{
+  font-size:38px;
+  letter-spacing:.5px;
+  margin-bottom:14px;
+  background:linear-gradient(96deg,#fff 30%,#ffc98a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{
+  color:var(--text-2);
+  font-size:15.5px;
+  max-width:560px;
+  margin-bottom:22px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:700;
+  padding:11px 22px;border-radius:24px;
+  border:1px solid transparent;
+  cursor:pointer;font-family:var(--font);
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(255,90,60,.35)}
+.btn-primary:hover{background:#ff7256;text-decoration:none}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+
+.hero-visual{
+  position:relative;
+  min-height:280px;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-visual svg{width:100%;max-width:420px;height:auto}
+
+/* ============ 布局骨架：三栏门户 ============ */
+.layout{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:30px 18px 60px;
+  display:grid;
+  grid-template-columns:184px minmax(0,1fr) 264px;
+  gap:26px;
+  align-items:start;
+}
+
+/* 左频道栏 */
+.channel-col{
+  position:sticky;
+  top:calc(var(--ann-h) + var(--head-h) + 18px);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 12px;
+}
+.channel-col h2{
+  font-size:12px;letter-spacing:1px;color:var(--text-3);
+  padding:0 8px 10px;text-transform:uppercase;
+}
+.channel-col a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  color:var(--text-2);font-size:14px;
+  padding:8px 10px;border-radius:8px;
+  margin-bottom:2px;
+}
+.channel-col a:hover{background:var(--panel-2);color:var(--text);text-decoration:none}
+.channel-col a .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto}
+
+/* 主栏 */
+.main-col{min-width:0}
+.section{
+  margin-bottom:34px;
+  scroll-margin-top:calc(var(--ann-h) + var(--head-h) + 16px);
+}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.section-head h2{
+  font-size:20px;letter-spacing:.3px;
+}
+.section-head h2::before{
+  content:"";display:inline-block;
+  width:4px;height:18px;border-radius:3px;
+  background:linear-gradient(var(--brand),var(--brand-2));
+  margin-right:9px;vertical-align:-3px;
+}
+.section-head .desc{font-size:13px;color:var(--text-3)}
+
+/* 概览 */
+.overview{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  color:var(--text-2);
+}
+.overview p{margin-bottom:10px}
+.overview strong{color:var(--brand-2)}
+.overview .hl{color:var(--text);font-weight:600}
+
+/* 精选卡片 */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:#3b4860}
+.card .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
+.card .cover img{width:100%;height:100%;object-fit:cover}
+.card .cover .badge{
+  position:absolute;left:10px;top:10px;
+  background:rgba(15,18,24,.82);
+  border:1px solid rgba(255,176,32,.5);
+  color:var(--brand-2);
+  font-size:11px;font-weight:700;
+  padding:2px 9px;border-radius:20px;
+}
+.card .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;line-height:1.45}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-size:11px;color:var(--text-2);
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  padding:1px 8px;border-radius:20px;
+}
+.chip.hot{color:var(--brand);border-color:rgba(255,90,60,.4)}
+.card .txt{font-size:13px;color:var(--text-2);flex:1}
+.card .foot{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);
+  border-top:1px dashed var(--line);
+  padding-top:8px;
+}
+.card .foot .score{color:var(--accent);font-weight:700}
+
+/* 动态列表 */
+.update-list{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.update-item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:13px 18px;
+  border-bottom:1px solid var(--line);
+}
+.update-item:last-child{border-bottom:0}
+.update-item .time{
+  flex:0 0 62px;
+  font-size:12px;font-weight:700;color:var(--brand-2);
+  font-variant-numeric:tabular-nums;
+  padding-top:1px;
+}
+.update-item .content b{font-size:14px;color:var(--text)}
+.update-item .content span{display:block;font-size:13px;color:var(--text-2);margin-top:1px}
+
+/* 分类入口 */
+.cat-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+.cat{
+  display:flex;align-items:center;gap:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:14px 14px;
+  color:var(--text);
+  font-weight:600;font-size:14px;
+}
+.cat:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.cat .num{font-size:12px;color:var(--text-3);font-weight:400;margin-left:auto}
+
+/* 深度解析 */
+.article{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 28px;
+  color:var(--text-2);
+  max-width:100%;
+}
+.article h3{
+  font-size:16.5px;color:var(--text);
+  margin:22px 0 10px;
+  padding-left:11px;
+  border-left:3px solid var(--brand);
+}
+.article h3:first-child{margin-top:0}
+.article ul{margin:0 0 12px}
+.article li{margin-bottom:6px}
+.article strong{color:var(--text)}
+
+/* 消费路径 */
+.path-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.path{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.path .step{
+  flex:0 0 auto;
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;
+  background:rgba(255,90,60,.14);
+  color:var(--brand);
+  border:1px solid rgba(255,90,60,.35);
+}
+.path h3{font-size:14.5px;margin-bottom:4px;color:var(--text)}
+.path p{font-size:13px;margin:0;color:var(--text-2)}
+
+/* FAQ */
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;
+  padding:15px 20px;
+  font-size:14.5px;font-weight:600;color:var(--text);
+  list-style:none;
+  display:flex;align-items:center;gap:10px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{
+  content:"+";flex:0 0 auto;
+  width:20px;height:20px;line-height:18px;text-align:center;
+  border-radius:50%;font-size:14px;font-weight:700;
+  color:var(--brand-2);
+  border:1px solid rgba(255,176,32,.4);
+  transition:transform .18s;
+}
+.faq details[open] summary::before{content:"−";color:var(--brand);border-color:rgba(255,90,60,.5)}
+.faq .ans{padding:0 20px 16px 50px;font-size:13.5px;color:var(--text-2)}
+
+/* 评论 */
+.comment-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.comment{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:13px 15px;
+}
+.comment .who{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.comment .av{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#0f1218;
+  background:linear-gradient(135deg,var(--brand-2),var(--brand));
+  flex:0 0 auto;
+}
+.comment .nick{font-size:13px;font-weight:700;color:var(--text)}
+.comment .topic{font-size:11px;color:var(--text-3);margin-left:auto}
+.comment p{font-size:13px;color:var(--text-2);margin:0}
+
+/* 相关资讯 */
+.news-list{display:flex;flex-direction:column;gap:12px}
+.news-item{
+  display:flex;gap:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px;
+}
+.news-item img{width:120px;height:84px;object-fit:cover;border-radius:9px;flex:0 0 auto}
+.news-item .info{min-width:0}
+.news-item h3{font-size:14.5px;margin-bottom:4px}
+.news-item .date{font-size:12px;color:var(--brand-2);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.news-item p{font-size:13px;color:var(--text-2);margin:0}
+
+/* 相关推荐 标签索引 */
+.tag-index{display:flex;flex-wrap:wrap;gap:10px}
+.tag-index a{
+  font-size:13.5px;
+  padding:7px 15px;border-radius:22px;
+  background:var(--panel);border:1px solid var(--line);
+  color:var(--text-2);
+}
+.tag-index a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+/* 榜单 */
+.rank-list{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+}
+.rank-row{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 18px;border-bottom:1px solid var(--line);
+}
+.rank-row:last-child{border-bottom:0}
+.rank-row .no{
+  flex:0 0 26px;height:26px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;
+  background:var(--panel-2);color:var(--text-2);
+}
+.rank-row:nth-child(1) .no{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#1a1206}
+.rank-row:nth-child(2) .no{background:rgba(255,176,32,.2);color:var(--brand-2)}
+.rank-row:nth-child(3) .no{background:rgba(255,90,60,.18);color:var(--brand)}
+.rank-row .rk-name{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.rank-row .rk-name small{display:block;font-weight:400;font-size:12px;color:var(--text-3)}
+.rank-row .rk-val{font-size:12.5px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ============ 右辅助栏 ============ */
+.side-col{position:sticky;top:calc(var(--ann-h) + var(--head-h) + 18px);display:flex;flex-direction:column;gap:18px}
+.side-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 16px 14px;
+}
+.side-card h2{
+  font-size:14px;letter-spacing:.3px;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.side-card h2::before{
+  content:"";width:3px;height:14px;border-radius:2px;
+  background:var(--brand-2);
+}
+.side-live{display:flex;flex-direction:column;gap:10px}
+.side-live .lv{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:13px;color:var(--text-2);
+}
+.side-live .lv b{color:var(--text);font-size:13px;display:block}
+.side-live .lv .pulse{
+  flex:0 0 auto;width:8px;height:8px;border-radius:50%;
+  background:var(--brand);margin-top:7px;
+  box-shadow:0 0 0 0 rgba(255,90,60,.7);
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,90,60,.6)}
+  70%{box-shadow:0 0 0 8px rgba(255,90,60,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,90,60,0)}
+}
+.side-tags{display:flex;flex-wrap:wrap;gap:8px}
+.side-tags a{
+  font-size:12px;padding:4px 10px;border-radius:16px;
+  background:var(--panel-2);border:1px solid var(--line);
+  color:var(--text-2);
+}
+.side-tags a:hover{color:var(--brand-2);border-color:var(--brand-2);text-decoration:none}
+.side-hot{display:flex;flex-direction:column;gap:9px}
+.side-hot a{
+  display:flex;gap:9px;font-size:13px;color:var(--text-2);
+  align-items:baseline;
+}
+.side-hot a:hover{color:var(--brand-2);text-decoration:none}
+.side-hot .i{font-size:12px;font-weight:800;color:var(--text-3);flex:0 0 16px}
+
+/* 搜索无结果 */
+.no-result{
+  display:none;
+  padding:14px 16px;margin-top:12px;
+  border:1px dashed var(--line);border-radius:var(--radius-sm);
+  color:var(--text-3);font-size:13px;
+}
+.no-result.show{display:block}
+.search-hide{display:none !important}
+
+/* ============ 页脚 ============ */
+.site-foot{
+  border-top:1px solid var(--line);
+  background:var(--bg-soft);
+  padding:40px 18px 26px;
+}
+.foot-inner{max-width:var(--maxw);margin:0 auto}
+.foot-top{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;
+  padding-bottom:26px;border-bottom:1px solid var(--line);
+}
+.foot-brand .brand{margin-bottom:10px}
+.foot-brand p{font-size:13px;color:var(--text-3);max-width:300px}
+.foot-col h3{font-size:13px;color:var(--text);margin-bottom:10px;letter-spacing:.5px}
+.foot-col a{display:block;font-size:13px;color:var(--text-3);padding:3px 0}
+.foot-col a:hover{color:var(--brand-2);text-decoration:none}
+.foot-bottom{
+  padding-top:18px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  font-size:12px;color:var(--text-3);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width:1100px){
+  .layout{grid-template-columns:170px minmax(0,1fr);}
+  .side-col{display:none}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:20px;padding:34px 18px}
+  .hero-visual{min-height:0;order:-1}
+  .hero-visual svg{max-width:300px}
+  .hero h1{font-size:32px}
+  .head-search input{width:110px}
+}
+@media (max-width:740px){
+  .layout{grid-template-columns:1fr;padding:22px 14px 44px}
+  .channel-col{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+  .channel-col h2{width:100%;padding:0 4px 4px}
+  .channel-col a{margin-bottom:0;font-size:13px;padding:6px 10px;background:var(--panel-2)}
+  .head-inner{gap:10px;padding:0 12px}
+  .brand .name{font-size:14px}
+  .head-nav{display:none}
+  .head-search input{width:90px}
+  .hero h1{font-size:27px}
+  .hero .lead{font-size:14px}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path-list{grid-template-columns:1fr}
+  .comment-grid{grid-template-columns:1fr}
+  .article{padding:20px 18px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:20px}
+  .news-item img{width:96px;height:72px}
+  .announce{font-size:12px;padding:0 12px}
+  .update-item .time{flex-basis:52px;font-size:11px}
+  .section-head{flex-wrap:wrap;gap:4px}
+}
+@media (max-width:400px){
+  .cat-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-wrap">
+  <!-- 吸顶公告条 -->
+  <div class="announce" role="status" aria-label="最新更新公告">
+    <span class="tag">NEW</span>
+    <span class="txt"><b>12 月 3 日赛程更新</b>：冬季杯小组赛 8 场对阵确认 · 赛事「星火联赛」第 12 轮直播预告上线 · 本周新增 26 条选手动态</span>
+  </div>
+
+  <!-- 吸顶页头 -->
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="#top" aria-label="每日大赛24小时吃瓜聚集地首页">
+        <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="#ff5a3c" stroke-width="2.4"/>
+          <path d="M12 24l5-9 4 6 3-4 4 7" stroke="#ffb020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="4.2" fill="#ff5a3c"/>
+        </svg>
+        <span class="name">每日大赛<span>24小时</span>吃瓜聚集地</span>
+      </a>
+      <nav class="head-nav" aria-label="主题导航">
+        <a href="#overview" class="on">赛事概览</a>
+        <a href="#featured">精选赛况</a>
+        <a href="#updates">实时动态</a>
+        <a href="#categories">分类入口</a>
+        <a href="#analysis">深度解析</a>
+        <a href="#guide">观赛指南</a>
+        <a href="#faq">常见问答</a>
+        <a href="#comments">社区评论</a>
+      </nav>
+      <form class="head-search" role="search" id="searchForm" onsubmit="return false;">
+        <input type="search" id="searchInput" placeholder="搜赛事 / 选手 / 话题" aria-label="搜索赛事、选手或话题">
+        <button type="button" id="searchBtn">搜索</button>
+      </form>
+    </div>
+  </header>
+</div>
+
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-kicker">赛事 · 话题 · 场外 · 全天候</span>
+      <h1>每日大赛24小时吃瓜聚集地</h1>
+      <p class="lead">追踪冬季杯、星火联赛、城市挑战赛等热门赛事的赛程进度，汇总选手状态、赛后复盘与社区热议，把每天真正值得追的比赛和场外话题按条目整理清楚。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#featured">查看今日赛况</a>
+        <a class="btn btn-ghost" href="#updates">实时动态</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 320" fill="none" role="img">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff5a3c" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffb020" stop-opacity=".85"/>
+          </linearGradient>
+          <linearGradient id="hg2" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#3ddc97" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#6fb3ff" stop-opacity=".35"/>
+          </linearGradient>
+        </defs>
+        <rect x="24" y="40" width="372" height="240" rx="18" fill="#1b2130" stroke="#2c3548"/>
+        <rect x="24" y="40" width="372" height="42" rx="18" fill="#222a3b"/>
+        <circle cx="48" cy="61" r="5" fill="#ff5a3c"/>
+        <circle cx="66" cy="61" r="5" fill="#ffb020"/>
+        <circle cx="84" cy="61" r="5" fill="#3ddc97"/>
+        <rect x="48" y="102" width="140" height="12" rx="6" fill="url(#hg1)"/>
+        <rect x="48" y="126" width="220" height="9" rx="4.5" fill="#2c3548"/>
+        <rect x="48" y="145" width="176" height="9" rx="4.5" fill="#2c3548"/>
+        <rect x="48" y="176" width="108" height="80" rx="10" fill="#222a3b" stroke="#2c3548"/>
+        <path d="M62 238l18-28 14 18 12-14 20 24" stroke="url(#hg2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="172" y="176" width="108" height="80" rx="10" fill="#222a3b" stroke="#2c3548"/>
+        <circle cx="210" cy="206" r="14" stroke="#ff5a3c" stroke-width="3"/>
+        <path d="M204 206l5 5 9-11" stroke="#ffb020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="196" y="232" width="60" height="8" rx="4" fill="#2c3548"/>
+        <rect x="296" y="176" width="76" height="80" rx="10" fill="#222a3b" stroke="#2c3548"/>
+        <rect x="310" y="192" width="12" height="12" rx="3" fill="#ffb020"/>
+        <rect x="328" y="192" width="12" height="12" rx="3" fill="#ffb020"/>
+        <rect x="310" y="210" width="12" height="12" rx="3" fill="#ff5a3c"/>
+        <rect x="328" y="210" width="12" height="12" rx="3" fill="#2c3548"/>
+        <rect x="310" y="228" width="48" height="8" rx="4" fill="#2c3548"/>
+        <rect x="296" y="102" width="76" height="54" rx="10" fill="#222a3b" stroke="#2c3548"/>
+        <text x="314" y="136" font-size="20" font-weight="800" fill="#ffb020" font-family="PingFang SC,sans-serif">24h</text>
+        <circle cx="360" cy="61" r="5" fill="#3ddc97"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 三栏门户布局 -->
+<div class="layout">
+
+  <!-- 左频道索引 -->
+  <aside class="channel-col" aria-label="频道索引">
+    <h2>频道索引</h2>
+    <a href="#overview"><span>赛事概览</span><span class="dot"></span></a>
+    <a href="#featured"><span>精选赛况</span></a>
+    <a href="#updates"><span>实时动态</span></a>
+    <a href="#categories"><span>分类入口</span></a>
+    <a href="#analysis"><span>深度解析</span></a>
+    <a href="#guide"><span>观赛指南</span></a>
+    <a href="#faq"><span>常见问答</span></a>
+    <a href="#comments"><span>社区评论</span></a>
+    <a href="#news"><span>赛事资讯</span></a>
+    <a href="#related"><span>相关推荐</span></a>
+    <a href="#rank"><span>热门榜单</span></a>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main-col">
+
+    <!-- 1. 主题领域概览 -->
+    <section class="section" id="overview">
+      <div class="section-head">
+        <h2>赛事领域概览</h2>
+        <span class="desc">当前值得关注的方向</span>
+      </div>
+      <div class="overview">
+        <p>“<strong>每日大赛24小时吃瓜聚集地</strong>”关注的是一条完整的赛事消费链路：赛前对阵与阵容公布、赛中的直播节奏与关键局、赛后的复盘与选手采访，以及围绕战队、裁判判罚、转会传闻产生的场外话题。目前活跃的赛事主要分为三类——<span class="hl">冬季杯</span>这类淘汰制短赛程，节奏快、冷门多；<span class="hl">星火联赛</span>这类长线积分赛，适合持续观察队伍状态曲线；<span class="hl">城市挑战赛</span>则偏民间与半职业，选手故事和黑马表现是主要看点。</p>
+        <p>值得关注的具体内容集中在几个方向：冬季杯小组赛的对阵表与出线形势；星火联赛第 12 轮的关键对局与积分榜变化；城市挑战赛中「南岸战队」与「铁岭飞鸟」的连胜纪录；以及围绕选手「陆则言」转会传闻的社区讨论。这些条目都有明确的更新时间与可追踪的后续节点，适合按比赛日节奏跟进。</p>
+        <p>对于只想快速了解结果的观众，赛后复盘与一分钟集锦更高效；对于想深挖战术的观众，阵容选择、换人时机与关键局的资源分配才是重点。本聚集地把这两类需求分开组织，让吃瓜和看门道各取所需。</p>
+      </div>
+    </section>
+
+    <!-- 2. 精选内容推荐 -->
+    <section class="section" id="featured">
+      <div class="section-head">
+        <h2>今日精选赛况</h2>
+        <span class="desc">9 条正在进行的赛事条目</span>
+      </div>
+      <div class="card-grid" id="cardGrid">
+
+        <article class="card" data-key="冬季杯 小组赛 出线 淘汰">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/dongjibei-group12/400/300" width="400" height="300" loading="lazy" alt="冬季杯小组赛对阵与出线形势封面">
+            <span class="badge">冬季杯</span>
+          </div>
+          <div class="body">
+            <h3>冬季杯小组赛出线形势</h3>
+            <div class="meta"><span class="chip">淘汰制</span><span class="chip">对阵表</span><span class="chip hot">热</span></div>
+            <p class="txt">A 组三队同分，最后两场直接决定出线名额；B 组「北岸先锋」已提前锁定头名，剩余席位看净胜局。</p>
+            <div class="foot"><span>更新于 12-03 09:20</span><span class="score">热度 96</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="星火联赛 第12轮 积分榜 关键局">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/xinghuo-round12/400/300" width="400" height="300" loading="lazy" alt="星火联赛第12轮关键局封面">
+            <span class="badge">星火联赛</span>
+          </div>
+          <div class="body">
+            <h3>星火联赛第 12 轮关键局</h3>
+            <div class="meta"><span class="chip">积分赛</span><span class="chip">积分榜</span><span class="chip hot">焦点</span></div>
+            <p class="txt">榜首「赤霄」对阵第三「青岚」，胜负将直接改变前三排序；两队近期交手 3 次各取一胜一平。</p>
+            <div class="foot"><span>今晚 20:00 开赛</span><span class="score">热度 93</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="城市挑战赛 南岸战队 连胜 黑马">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/chengshi-nanan08/400/300" width="400" height="300" loading="lazy" alt="城市挑战赛南岸战队连胜纪录封面">
+            <span class="badge">城市挑战赛</span>
+          </div>
+          <div class="body">
+            <h3>南岸战队七连胜纪录</h3>
+            <div class="meta"><span class="chip">半职业</span><span class="chip">黑马</span><span class="chip">连胜</span></div>
+            <p class="txt">从资格赛一路打到八强，南岸战队靠稳守反击连续拿下七场，队内新人「小满」场均贡献居全队首位。</p>
+            <div class="foot"><span>更新于 12-02 22:41</span><span class="score">热度 88</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="陆则言 转会 选手动态 传闻">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/luzeyan-transfer03/400/300" width="400" height="300" loading="lazy" alt="选手陆则言转会传闻相关封面">
+            <span class="badge">选手动态</span>
+          </div>
+          <div class="body">
+            <h3>陆则言转会传闻追踪</h3>
+            <div class="meta"><span class="chip">转会</span><span class="chip">选手</span><span class="chip hot">场外</span></div>
+            <p class="txt">合同将在本赛季结束后到期，已有两支队伍接触；本人直播中未正面回应，仅表示“会认真考虑下一站”。</p>
+            <div class="foot"><span>更新于 12-03 08:05</span><span class="score">热度 91</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="铁岭飞鸟 防守 战术 复盘">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/tieling-feiniao11/400/300" width="400" height="300" loading="lazy" alt="铁岭飞鸟防守战术复盘封面">
+            <span class="badge">战术复盘</span>
+          </div>
+          <div class="body">
+            <h3>铁岭飞鸟的防守体系拆解</h3>
+            <div class="meta"><span class="chip">复盘</span><span class="chip">战术</span><span class="chip">防守</span></div>
+            <p class="txt">近五场仅失两局，靠的是双后场轮转与提前预判；本文按回合拆解其站位选择与换防时机。</p>
+            <div class="foot"><span>阅读约 6 分钟</span><span class="score">评分 9.1</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="裁判判罚 争议 规则 复核">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/caipan-panfa27/400/300" width="400" height="300" loading="lazy" alt="裁判判罚争议与规则复核封面">
+            <span class="badge">规则</span>
+          </div>
+          <div class="body">
+            <h3>判罚争议与复核流程</h3>
+            <div class="meta"><span class="chip">规则</span><span class="chip">复核</span><span class="chip">争议</span></div>
+            <p class="txt">冬季杯新增“关键局可申请一次视频复核”条款，明确哪些情形可触发、复核结果如何影响比分。</p>
+            <div class="foot"><span>规则 12-01 生效</span><span class="score">热度 84</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="新秀榜 数据 评分 潜力">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/xinxiubang05/400/300" width="400" height="300" loading="lazy" alt="本赛季新秀榜数据与评分封面">
+            <span class="badge">数据榜</span>
+          </div>
+          <div class="body">
+            <h3>本赛季新秀榜前十</h3>
+            <div class="meta"><span class="chip">数据</span><span class="chip">新秀</span><span class="chip">评分</span></div>
+            <p class="txt">按出场时间、关键局贡献与稳定性三项加权，前十中有四人来自城市挑战赛，来源比往年更分散。</p>
+            <div class="foot"><span>榜单每周一更新</span><span class="score">热度 79</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="赛后采访 发布会 选手 发言">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/saihou-caifang19/400/300" width="400" height="300" loading="lazy" alt="赛后采访与发布会发言整理封面">
+            <span class="badge">采访</span>
+          </div>
+          <div class="body">
+            <h3>赛后发布会发言整理</h3>
+            <div class="meta"><span class="chip">采访</span><span class="chip">发布会</span><span class="chip">语录</span></div>
+            <p class="txt">赤霄教练谈换人决策，青岚队长回应失误原因；整理为可直接对照的问答条目，附时间点。</p>
+            <div class="foot"><span>更新于 12-02 23:30</span><span class="score">热度 82</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-key="赛程日历 直播 预告 对阵">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/saicheng-rili14/400/300" width="400" height="300" loading="lazy" alt="十二月赛程日历与直播预告封面">
+            <span class="badge">赛程</span>
+          </div>
+          <div class="body">
+            <h3>十二月赛程日历</h3>
+            <div class="meta"><span class="chip">日历</span><span class="chip">直播</span><span class="chip">对阵</span></div>
+            <p class="txt">汇总冬季杯、星火联赛与城市挑战赛的 38 场比赛时间，标注直播平台与是否有关键局复核。</p>
+            <div class="foot"><span>覆盖 12-03 至 12-31</span><span class="score">热度 87</span></div>
+          </div>
+        </article>
+
+      </div>
+      <div class="no-result" id="noResult">没有找到匹配的赛事条目，试试“冬季杯”“星火联赛”“转会”等关键词。</div>
+    </section>
+
+    <!-- 3. 最新更新 / 动态 -->
+    <section class="section" id="updates">
+      <div class="section-head">
+        <h2>24 小时实时动态</h2>
+        <span class="desc">按时间倒序更新</span>
+      </div>
+      <div class="update-list">
+        <div class="update-item"><span class="time">09:20</span><div class="content"><b>冬季杯 A 组对阵确认</b><span>最后两场分别为「北岸先锋」对「临江夜行」、「赤霄」对「青岚」。</span></div></div>
+        <div class="update-item"><span class="time">08:45</span><div class="content"><b>星火联赛第 12 轮直播预告上线</b><span>今晚 20:00 赤霄对青岚，赛前 30 分钟开放阵容公布。</span></div></div>
+        <div class="update-item"><span class="time">08:05</span><div class="content"><b>陆则言转会传闻更新</b><span>两支队伍接触，本人直播回应“会认真考虑下一站”。</span></div></div>
+        <div class="update-item"><span class="time">07:30</span><div class="content"><b>新秀榜第十期发布</b><span>前十中四人来自城市挑战赛，来源比往年更分散。</span></div></div>
+        <div class="update-item"><span class="time">昨日 23:30</span><div class="content"><b>赛后发布会发言整理完成</b><span>赤霄教练谈换人决策，青岚队长回应失误原因。</span></div></div>
+        <div class="update-item"><span class="time">昨日 22:41</span><div class="content"><b>南岸战队七连胜</b><span>八强战 2:0 取胜，新人「小满」再获全场最佳。</span></div></div>
+        <div class="update-item"><span class="time">昨日 21:10</span><div class="content"><b>判罚复核条款生效首日</b><span>共触发两次复核，其中一次改判成功，比分随之调整。</span></div></div>
+        <div class="update-item"><span class="time">昨日 19:00</span><div class="content"><b>铁岭飞鸟防守复盘上线</b><span>按回合拆解站位与换防时机，附五场失分统计。</span></div></div>
+        <div class="update-item"><span class="time">昨日 16:20</span><div class="content"><b>十二月赛程日历更新</b><span>新增 6 场补赛，覆盖 12-18 至 12-24 的直播安排。</span></div></div>
+        <div class="update-item"><span class="time">昨日 14:00</span><div class="content"><b>城市挑战赛八强名单出炉</b><span>南岸战队、铁岭飞鸟等八支队伍晋级，赛程表同步更新。</span></div></div>
+      </div>
+    </section>
+
+    <!-- 4. 分类入口 -->
+    <section class="section" id="categories">
+      <div class="section-head">
+        <h2>分类入口</h2>
+        <span class="desc">按内容类型快速定位</span>
+      </div>
+      <div class="cat-grid">
+        <a class="cat" href="#featured">赛程对阵<span class="num">18</span></a>
+        <a class="cat" href="#updates">实时赛况<span class="num">26</span></a>
+        <a class="cat" href="#analysis">战术复盘<span class="num">12</span></a>
+        <a class="cat" href="#featured">选手动态<span class="num">21</span></a>
+        <a class="cat" href="#guide">转会传闻<span class="num">9</span></a>
+        <a class="cat" href="#faq">规则判罚<span class="num">7</span></a>
+        <a class="cat" href="#comments">场外讨论<span class="num">34</span></a>
+        <a class="cat" href="#rank">数据榜单<span class="num">6</span></a>
+      </div>
+    </section>
+
+    <!-- 5. 深度解析正文 -->
+    <section class="section" id="analysis">
+      <div class="section-head">
+        <h2>深度解析：三类赛事怎么区别对待</h2>
+        <span class="desc">从赛制、节奏到关注重点</span>
+      </div>
+      <div class="article">
+        <h3>淘汰制短赛程：冬季杯的冷门逻辑</h3>
+        <p>冬季杯采用单败淘汰，小组赛到决赛只跨两周，留给队伍调整的时间极短。这种赛制的核心变量不是长期稳定性，而是<strong>当天的状态与临场应变</strong>。A 组三队同分就是典型结果：同组实力接近时，一场关键局的失误就能让出线形势彻底反转。</p>
+        <ul>
+          <li>关注点一：开局节奏。单败赛制下先丢一局的队伍翻盘率明显偏低。</li>
+          <li>关注点二：换人时机。冬季杯允许每场两次换人，教练的调整往往决定关键局走向。</li>
+          <li>关注点三：净胜局。三队同分时，净胜局是首要排序依据。</li>
+        </ul>
+
+        <h3>长线积分赛：星火联赛看的是曲线</h3>
+        <p>星火联赛打满 18 轮，单场胜负对积分榜的影响被拉平，真正有意义的是<strong>状态曲线</strong>。榜首「赤霄」前半程一度连平，靠后半程连胜才爬到第一；第三「青岚」则是开局强势、近期波动。第 12 轮赤霄对青岚，本质上是一次曲线交叉点，胜负会让前三排序重新洗牌。</p>
+        <p>看积分赛不必逐场追直播，按周复盘积分变化与主力出场率更高效。主力轮换频率高的队伍，后半程往往有体能优势。</p>
+
+        <h3>半职业赛事：城市挑战赛的故事密度</h3>
+        <p>城市挑战赛的竞技精度不如前两者，但选手来源更杂、故事更密。南岸战队从资格赛打到八强，靠的不是个人能力碾压，而是<strong>稳定的防守反击体系</strong>。铁岭飞鸟则相反，擅长前期压制但后程容易失误。两类风格碰撞，往往比顶级赛事更有戏剧性。</p>
+        <p>判断一条半职业赛事值不值得追，看三点：队伍是否有固定体系、核心选手是否稳定出场、赛程是否连续。三点都满足，通常能看到完整的成长线。</p>
+      </div>
+    </section>
+
+    <!-- 6. 体验指南 / 消费路径 -->
+    <section class="section" id="guide">
+      <div class="section-head">
+        <h2>观赛路径与判断依据</h2>
+        <span class="desc">先看什么，怎么判断值不值得投入</span>
+      </div>
+      <div class="path-list">
+        <div class="path">
+          <span class="step">1</span>
+          <div><h3>先确认赛制再选内容</h3><p>淘汰制看单场关键局，积分赛看每周积分变化，半职业看队伍成长线。赛制决定你该看集锦还是看复盘。</p></div>
+        </div>
+        <div class="path">
+          <span class="step">2</span>
+          <div><h3>用对阵强度做初筛</h3><p>两队排名接近、近期交手互有胜负的对局优先；一边倒的对阵直接看集锦即可。</p></div>
+        </div>
+        <div class="path">
+          <span class="step">3</span>
+          <div><h3>判断条目是否值得深看</h3><p>看是否有具体数据支撑、是否给出回合级拆解。只有结论没有过程的复盘，信息增量通常有限。</p></div>
+        </div>
+        <div class="path">
+          <span class="step">4</span>
+          <div><h3>类似条目怎么比较</h3><p>同类型赛事比稳定性与赛程密度，同队伍比主力出场率。横向对比比单看一场更能判断趋势。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2>常见问答</h2>
+        <span class="desc">关于赛程、规则与观看顺序</span>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>冬季杯小组赛一般多久打完一轮？</summary>
+          <div class="ans">小组赛阶段每个比赛日安排 2 至 3 场，一轮完整对阵通常 4 到 5 天结束。三队同分时需要等最后两场全部打完才能确定出线，建议以赛程日历上的时间为准。</div>
+        </details>
+        <details>
+          <summary>星火联赛和城市挑战赛有什么区别？</summary>
+          <div class="ans">星火联赛是长线积分赛，18 轮累计积分决定排名，队伍多为职业或准职业；城市挑战赛是半职业赛事，采用短赛程淘汰，选手来源更杂，故事性和黑马概率更高。</div>
+        </details>
+        <details>
+          <summary>第一次看比赛，从哪个条目开始比较好？</summary>
+          <div class="ans">建议从冬季杯小组赛出线形势入手，赛制简单、场次少、结果直观；熟悉节奏后再看星火联赛的积分变化，最后按兴趣追城市挑战赛的队伍成长线。</div>
+        </details>
+        <details>
+          <summary>关键局复核是怎么触发的？</summary>
+          <div class="ans">冬季杯新条款规定，每队在关键局可申请一次视频复核，仅限判罚争议、计时误差与出界判定三类情形。复核结果可以直接改判比分，流程与时限在规则条目中有完整说明。</div>
+        </details>
+        <details>
+          <summary>选手转会传闻一般什么时候会有结果？</summary>
+          <div class="ans">多数合同在赛季结束后到期，转会窗口通常开在总决赛后两周。陆则言的情况属于合同到期前的接触阶段，正式官宣一般要等窗口开启后才会出现。</div>
+        </details>
+        <details>
+          <summary>判断一场比赛值不值得看，有什么标准？</summary>
+          <div class="ans">三个信号：两队排名接近、近期交手互有胜负、胜负会影响出线或积分排序。满足两条以上，通常值得看完整场；只满足一条，看赛后复盘或集锦即可。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. 用户评论 -->
+    <section class="section" id="comments">
+      <div class="section-head">
+        <h2>社区评论</h2>
+        <span class="desc">围绕具体赛事与条目的讨论</span>
+      </div>
+      <div class="comment-grid">
+        <div class="comment"><div class="who"><span class="av">北</span><span class="nick">北岸观赛员</span><span class="topic">冬季杯</span></div><p>三队同分这种局面太刺激了，净胜局算到最后一场才定，建议直接盯 A 组。</p></div>
+        <div class="comment"><div class="who"><span class="av">青</span><span class="nick">青岚老粉</span><span class="topic">星火联赛</span></div><p>青岚最近状态确实波动，但对赤霄的历史战绩不差，第 12 轮值得熬夜。</p></div>
+        <div class="comment"><div class="who"><span class="av">铁</span><span class="nick">铁岭飞鸟观察</span><span class="topic">战术</span></div><p>飞鸟那篇防守拆解写得很细，双后场轮转那段看了两遍，站位图能再标下时间点就更好了。</p></div>
+        <div class="comment"><div class="who"><span class="av">南</span><span class="nick">南岸小分队</span><span class="topic">城市挑战赛</span></div><p>七连胜真不是运气，小满的关键局处理明显比资格赛成熟了。</p></div>
+        <div class="comment"><div class="who"><span class="av">陆</span><span class="nick">路过的吃瓜人</span><span class="topic">转会</span></div><p>陆则言那个回应等于什么都没说，等官宣吧，现在猜没意义。</p></div>
+        <div class="comment"><div class="who"><span class="av">判</span><span class="nick">判罚研究员</span><span class="topic">规则</span></div><p>复核条款写清楚了适用范围，比之前模糊的口头解释好很多，至少知道什么时候能申请。</p></div>
+        <div class="comment"><div class="who"><span class="av">新</span><span class="nick">新秀追踪者</span><span class="topic">数据</span></div><p>新秀榜前十有四个来自城市挑战赛，说明半职业赛道的上升通道确实打开了。</p></div>
+        <div class="comment"><div class="who"><span class="av">赤</span><span class="nick">赤霄替补席</span><span class="topic">星火联赛</span></div><p>换人时机那段分析有点道理，但我觉得第三局那个换人是被迫的，不是主动调整。</p></div>
+        <div class="comment"><div class="who"><span class="av">集</span><span class="nick">只看集锦</span><span class="topic">观赛</span></div><p>工作日实在没时间看直播，一分钟集锦加赛后复盘对我刚好够用。</p></div>
+        <div class="comment"><div class="who"><span class="av">临</span><span class="nick">临江夜行</span><span class="topic">冬季杯</span></div><p>临江最后一场对北岸先锋，赢了就出线，输了就回家，简单直接。</p></div>
+        <div class="comment"><div class="who"><span class="av">数</span><span class="nick">数据党阿凯</span><span class="topic">复盘</span></div><p>希望复盘能统一附上回合级数据，现在有的给有的不给，横向比不方便。</p></div>
+        <div class="comment"><div class="who"><span class="av">半</span><span class="nick">半职业观察站</span><span class="topic">城市挑战赛</span></div><p>八强这轮整体水平比去年高，防守强度上来了，比分普遍压得比较低。</p></div>
+        <div class="comment"><div class="who"><span class="av">赛</span><span class="nick">赛程提醒器</span><span class="topic">赛程</span></div><p>十二月赛程日历更新挺及时，补赛那几场终于标上直播平台了。</p></div>
+        <div class="comment"><div class="who"><span class="av">冷</span><span class="nick">冷门爱好者</span><span class="topic">冬季杯</span></div><p>单败赛制就是容易出冷门，去年冠军也是小组赛差点没出线。</p></div>
+        <div class="comment"><div class="who"><span class="av">采</span><span class="nick">采访逐字稿</span><span class="topic">发布会</span></div><p>发布会整理附时间点很实用，可以直接跳到自己关心的那段。</p></div>
+      </div>
+    </section>
+
+    <!-- 9. 相关资讯 -->
+    <section class="section" id="news">
+      <div class="section-head">
+        <h2>赛事资讯</h2>
+        <span class="desc">近期动态与调整</span>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-dongjibei04/600/400" width="600" height="400" loading="lazy" alt="冬季杯小组赛补赛安排资讯图">
+          <div class="info">
+            <div class="date">2026-12-03</div>
+            <h3>冬季杯新增两场补赛，A 组出线推迟至 12 月 5 日</h3>
+            <p>受场馆安排影响，A 组最后两场顺延两天，净胜局计算方式不变，出线名单将在补赛结束后公布。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-xinghuo15/600/400" width="600" height="400" loading="lazy" alt="星火联赛积分榜调整资讯图">
+          <div class="info">
+            <div class="date">2026-12-02</div>
+            <h3>星火联赛积分榜微调，青岚升至第三</h3>
+            <p>因第 10 轮一处计分错误修正，青岚与第四名互换位置，前三排序在第 12 轮前发生变化。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-guize22/600/400" width="600" height="400" loading="lazy" alt="关键局复核条款生效资讯图">
+          <div class="info">
+            <div class="date">2026-12-01</div>
+            <h3>关键局复核条款正式生效，明确三类可申请情形</h3>
+            <p>判罚争议、计时误差与出界判定成为可复核情形，每队每场限一次，结果可改判比分。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-chengshi09/600/400" width="600" height="400" loading="lazy" alt="城市挑战赛八强名单资讯图">
+          <div class="info">
+            <div class="date">2026-11-30</div>
+            <h3>城市挑战赛八强出炉，半职业队伍占比创新高</h3>
+            <p>八强中五支来自半职业赛道，南岸战队与铁岭飞鸟分处不同半区，决赛前不会相遇。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-xinxiu13/600/400" width="600" height="400" loading="lazy" alt="新秀榜评分口径调整资讯图">
+          <div class="info">
+            <div class="date">2026-11-28</div>
+            <h3>新秀榜调整评分口径，关键局权重上调</h3>
+            <p>关键局贡献权重由 25% 提至 35%，出场时间权重相应下调，榜单前十出现明显变化。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/news-zhuanhui17/600/400" width="600" height="400" loading="lazy" alt="转会窗口时间安排资讯图">
+          <div class="info">
+            <div class="date">2026-11-26</div>
+            <h3>转会窗口时间公布，总决赛后两周开启</h3>
+            <p>窗口开放 14 天，合同到期选手可自由接触，官方将在窗口首日集中发布一批官宣。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. 相关推荐 -->
+    <section class="section" id="related">
+      <div class="section-head">
+        <h2>相关推荐</h2>
+        <span class="desc">延伸方向与具体条目</span>
+      </div>
+      <div class="tag-index">
+        <a href="#analysis">单败淘汰赛冷门规律</a>
+        <a href="#analysis">积分赛状态曲线判断</a>
+        <a href="#guide">半职业队伍成长线</a>
+        <a href="#featured">铁岭飞鸟防守体系</a>
+        <a href="#featured">南岸战队七连胜</a>
+        <a href="#faq">关键局复核条款</a>
+        <a href="#news">十二月补赛安排</a>
+        <a href="#rank">新秀榜评分口径</a>
+      </div>
+    </section>
+
+    <!-- 11. 热门榜单 -->
+    <section class="section" id="rank">
+      <div class="section-head">
+        <h2>本周热门榜单</h2>
+        <span class="desc">按社区讨论热度排序</span>
+      </div>
+      <div class="rank-list">
+        <div class="rank-row"><span class="no">1</span><span class="rk-name">星火联赛第 12 轮 赤霄 vs 青岚<small>积分榜前三直接对话</small></span><span class="rk-val">9.4</span></div>
+        <div class="rank-row"><span class="no">2</span><span class="rk-name">冬季杯 A 组出线形势<small>三队同分，补赛定生死</small></span><span class="rk-val">9.2</span></div>
+        <div class="rank-row"><span class="no">3</span><span class="rk-name">陆则言转会传闻<small>合同到期前接触两支队伍</small></span><span class="rk-val">9.0</span></div>
+        <div class="rank-row"><span class="no">4</span><span class="rk-name">南岸战队七连胜<small>半职业黑马持续刷新纪录</small></span><span class="rk-val">8.7</span></div>
+        <div class="rank-row"><span class="no">5</span><span class="rk-name">铁岭飞鸟防守复盘<small>五场仅失两局的站位拆解</small></span><span class="rk-val">8.5</span></div>
+        <div class="rank-row"><span class="no">6</span><span class="rk-name">关键局复核条款<small>生效首日触发两次复核</small></span><span class="rk-val">8.3</span></div>
+        <div class="rank-row"><span class="no">7</span><span class="rk-name">本赛季新秀榜前十<small>半职业来源占比提升</small></span><span class="rk-val">8.1</span></div>
+        <div class="rank-row"><span class="no">8</span><span class="rk-name">十二月赛程日历<small>38 场比赛时间与直播安排</small></span><span class="rk-val">7.9</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右辅助栏 -->
+  <aside class="side-col" aria-label="辅助信息">
+    <div class="side-card">
+      <h2>正在进行</h2>
+      <div class="side-live">
+        <div class="lv"><span class="pulse"></span><div><b>冬季杯 A 组补赛</b>预计 12-05 开赛，出线名单待定</div></div>
+        <div class="lv"><span class="pulse"></span><div><b>星火联赛第 12 轮</b>今晚 20:00 直播，赛前公布阵容</div></div>
+        <div class="lv"><span class="pulse"></span><div><b>城市挑战赛八强</b>赛程已排定，首场 12-06 进行</div></div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h2>热搜话题</h2>
+      <div class="side-tags">
+        <a href="#featured">冬季杯</a>
+        <a href="#featured">星火联赛</a>
+        <a href="#featured">陆则言转会</a>
+        <a href="#featured">南岸战队</a>
+        <a href="#featured">铁岭飞鸟</a>
+        <a href="#faq">关键局复核</a>
+        <a href="#rank">新秀榜</a>
+        <a href="#news">十二月赛程</a>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h2>社区热帖</h2>
+      <div class="side-hot">
+        <a href="#comments"><span class="i">01</span>三队同分怎么算净胜局？</a>
+        <a href="#comments"><span class="i">02</span>青岚对赤霄历史交手整理</a>
+        <a href="#comments"><span class="i">03</span>小满这赛季进步有多大</a>
+        <a href="#comments"><span class="i">04</span>复核条款实际用过几次</a>
+        <a href="#comments"><span class="i">05</span>半职业队伍怎么进职业赛道</a>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h2>更新时间说明</h2>
+      <p style="font-size:12.5px;color:var(--text-3);margin:0">赛况与动态按比赛日实时更新，榜单每周一刷新，规则类条目在条款生效后同步修订。</p>
+    </div>
+  </aside>
+
+</div>
+
+<!-- 页脚 -->
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="#ff5a3c" stroke-width="2.4"/>
+            <path d="M12 24l5-9 4 6 3-4 4 7" stroke="#ffb020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="4.2" fill="#ff5a3c"/>
+          </svg>
+          <span class="name">每日大赛<span>24小时</span>吃瓜聚集地</span>
+        </div>
+        <p>追踪冬季杯、星火联赛、城市挑战赛等赛事的赛程、选手动态与场外话题，把每天值得追的比赛整理成条目。</p>
+      </div>
+      <div class="foot-col">
+        <h3>赛事栏目</h3>
+        <a href="#featured">精选赛况</a>
+        <a href="#updates">实时动态</a>
+        <a href="#categories">分类入口</a>
+        <a href="#rank">热门榜单</a>
+      </div>
+      <div class="foot-col">
+        <h3>内容解读</h3>
+        <a href="#overview">赛事概览</a>
+        <a href="#analysis">深度解析</a>
+        <a href="#guide">观赛指南</a>
+        <a href="#faq">常见问答</a>
+      </div>
+      <div class="foot-col">
+        <h3>社区</h3>
+        <a href="#comments">社区评论</a>
+        <a href="#news">赛事资讯</a>
+        <a href="#related">相关推荐</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>内容为赛事条目整理与示例信息，具体赛程、规则与结果以赛事官方发布为准。</span>
+      <span>© 2026 每日大赛24小时吃瓜聚集地</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('searchBtn');
+  var grid = document.getElementById('cardGrid');
+  var noResult = document.getElementById('noResult');
+  var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
+
+  function doSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    if(!q){
+      cards.forEach(function(c){ c.classList.remove('search-hide'); });
+      noResult.classList.remove('show');
+      return;
+    }
+    var hit = 0;
+    cards.forEach(function(c){
+      var key = (c.getAttribute('data-key') || '').toLowerCase();
+      var text = (c.textContent || '').toLowerCase();
+      var match = key.indexOf(q) > -1 || text.indexOf(q) > -1;
+      c.classList.toggle('search-hide', !match);
+      if(match) hit++;
+    });
+    noResult.classList.toggle('show', hit === 0);
+  }
+
+  if(btn){ btn.addEventListener('click', doSearch); }
+  if(input){
+    input.addEventListener('input', function(){
+      if(input.value.trim() === ''){ doSearch(); }
+    });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+    });
+  }
+
+  // 导航高亮
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.head-nav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  if('IntersectionObserver' in window && sections.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+  </html>
